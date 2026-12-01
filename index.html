@@ -15,6 +15,23 @@
       height: 100vh;
       margin: 0;
     }
+    .home-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 10px 18px;
+      background-color: #333;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 1rem;
+      border: 1px solid #555;
+      transition: background-color 0.2s;
+    }
+    .home-btn:hover {
+      background-color: #444;
+    }
     canvas {
       border: 4px solid #333;
       background-color: #000;
@@ -33,6 +50,8 @@
   </style>
 </head>
 <body>
+
+  <a href="https://books4cam.github.io/" class="home-btn">Home</a>
 
   <div id="ui">
     <span>Score: <strong id="score">0</strong></span>
@@ -87,7 +106,6 @@
         x: Math.floor(Math.random() * tileCount),
         y: Math.floor(Math.random() * tileCount)
       };
-      // Prevent food from spawning on the snake
       if (snake.some(part => part.x === food.x && part.y === food.y)) {
         spawnFood();
       }
@@ -101,19 +119,16 @@
 
       const head = { x: snake[0].x + dx, y: snake[0].y + dy };
 
-      // Wall collision
       if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
         return endGame();
       }
 
-      // Self collision
       if (snake.some(part => part.x === head.x && part.y === head.y)) {
         return endGame();
       }
 
       snake.unshift(head);
 
-      // Check food collision
       if (head.x === food.x && head.y === food.y) {
         score += 10;
         scoreEl.textContent = score;
@@ -131,15 +146,12 @@
     }
 
     function draw() {
-      // Clear screen
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Draw food
       ctx.fillStyle = '#ff4136';
       ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2);
 
-      // Draw snake
       snake.forEach((part, index) => {
         ctx.fillStyle = index === 0 ? '#2ecc40' : '#01ff70';
         ctx.fillRect(part.x * gridSize, part.y * gridSize, gridSize - 2, gridSize - 2);
